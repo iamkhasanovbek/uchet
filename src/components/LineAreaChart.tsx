@@ -7,7 +7,7 @@ export interface Series { name: string; color: string; values: number[] }
 export function LineAreaChart({ labels, series, lang }: { labels: string[]; series: Series[]; lang: string }) {
   const gid = useId();
   const [hover, setHover] = useState<number | null>(null);
-  const W = 720, H = 240, L = 52, R = 12, T = 12, B = 28;
+  const W = 720, H = 240, L = 52, R = 28, T = 12, B = 28;
   const max = Math.max(1, ...series.flatMap((s) => s.values));
   const n = labels.length;
   const x = (i: number) => (n <= 1 ? (L + W - R) / 2 : L + (i * (W - L - R)) / (n - 1));

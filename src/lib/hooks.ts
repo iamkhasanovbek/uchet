@@ -13,5 +13,5 @@ export function useMoney() {
 
 export function monthLabel(month: string, lang: string): string {
   const [y, m] = month.split('-').map(Number);
-  return new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-US', { month: 'short', year: '2-digit' }).format(new Date(y, m - 1, 1));
+  return new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-US', { month: 'short' }).format(new Date(y, m - 1, 1));
 }

@@ -4,5 +4,5 @@ export default defineConfig({
   timeout: 30000,
   use: { baseURL: 'http://localhost:3100', trace: 'off' },
   webServer: { command: 'npm run build && npx next start -p 3100', url: 'http://localhost:3100', reuseExistingServer: true, timeout: 180000 },
-  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
+  projects: [{ name: 'chromium', use: { browserName: 'chromium', launchOptions: { executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox'] } } }],
 });
