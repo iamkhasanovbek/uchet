@@ -10,7 +10,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const items = [
     { href: '/', label: t.nav_dashboard }, { href: '/transactions', label: t.nav_transactions },
-    { href: '/reports', label: t.nav_reports }, { href: '/ai', label: t.nav_ai }, { href: '/settings', label: t.nav_settings },
+    { href: '/reports', label: t.nav_reports }, { href: '/loans', label: t.nav_loans }, { href: '/ai', label: t.nav_ai }, { href: '/settings', label: t.nav_settings },
   ];
   return (
     <div className="shell">

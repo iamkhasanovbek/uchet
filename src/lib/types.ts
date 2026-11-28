@@ -14,6 +14,18 @@ export interface Transaction {
   note?: string;
 }
 
+export interface LoanPayment { id: string; amount: number; date: string }
+export interface Loan {
+  id: string;
+  lender: string;
+  amount: number;
+  currency: Currency;
+  date: string; // YYYY-MM-DD
+  dueDate?: string;
+  note?: string;
+  payments: LoanPayment[];
+}
+
 export interface Settings {
   lang: Lang;
   currency: Currency;

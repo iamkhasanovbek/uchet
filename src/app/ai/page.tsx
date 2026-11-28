@@ -1,12 +1,13 @@
 'use client';
 import { useState } from 'react';
 import { buildSummary } from '@/lib/analytics';
+import { loanTotals } from '@/lib/loans';
 import { useStore } from '@/lib/store';
 
 interface Msg { role: 'user' | 'ai'; text: string; source?: string }
 
 export default function AiPage() {
-  const { t, txs, settings, rates } = useStore();
+  const { t, txs, loans, settings, rates } = useStore();
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState('');
   const [loading, setLoading] = useState(false);
@@ -18,7 +19,7 @@ export default function AiPage() {
     try {
       const res = await fetch('/api/ai', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode, question, lang: settings.lang, summary: buildSummary(txs, settings.currency, rates) }),
+        body: JSON.stringify({ mode, question, lang: settings.lang, summary: { ...buildSummary(txs, settings.currency, rates), loans: loanTotals(loans, settings.currency, rates) } }),
       });
       const d = await res.json();
       setMsgs((m) => [...m, { role: 'ai', text: d.text ?? d.error ?? 'Error', source: d.source }]);

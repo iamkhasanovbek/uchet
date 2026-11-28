@@ -3,7 +3,9 @@ import type { Lang } from './types';
 const ru = {
   app: 'Учёт', tagline: 'Финансы малого бизнеса',
   nav_dashboard: 'Обзор', nav_transactions: 'Операции', nav_reports: 'Отчёты', nav_ai: 'ИИ-аналитик', nav_settings: 'Настройки',
-  menu: 'Меню',
+  menu: 'Меню', nav_loans: 'Займы',
+  loan_add: 'Добавить займ', loan_lender: 'Кто дал деньги', loan_due: 'Вернуть до', loan_debt: 'Остаток долга', loan_borrowed: 'Взято в долг', loan_paid: 'Возвращено',
+  loan_pay: 'Внести возврат', loan_payments: 'Возвраты', loan_closed: 'Погашен', loan_overdue: 'Просрочен', loan_empty: 'Займов пока нет', loan_note_balance: 'Займ увеличивает баланс, но не считается доходом.', loan_amount_over: 'Сумма больше остатка долга',
   income: 'Доход', expense: 'Расход', profit: 'Прибыль', balance: 'Баланс', all: 'Все',
   dynamics: 'Динамика по месяцам', recent: 'Последние операции', no_data: 'Нет данных', add_demo: 'Загрузить демо-данные',
   add_tx: 'Добавить операцию', edit_tx: 'Изменить операцию', amount: 'Сумма', currency: 'Валюта', category: 'Категория', date: 'Дата',
@@ -25,7 +27,9 @@ export type Dict = typeof ru;
 const en: Dict = {
   app: 'Uchet', tagline: 'Small business finance',
   nav_dashboard: 'Overview', nav_transactions: 'Transactions', nav_reports: 'Reports', nav_ai: 'AI analyst', nav_settings: 'Settings',
-  menu: 'Menu',
+  menu: 'Menu', nav_loans: 'Loans',
+  loan_add: 'Add loan', loan_lender: 'Lender', loan_due: 'Repay by', loan_debt: 'Outstanding debt', loan_borrowed: 'Borrowed', loan_paid: 'Repaid',
+  loan_pay: 'Record repayment', loan_payments: 'Repayments', loan_closed: 'Repaid in full', loan_overdue: 'Overdue', loan_empty: 'No loans yet', loan_note_balance: 'A loan raises the balance but is not counted as income.', loan_amount_over: 'Amount exceeds the outstanding debt',
   income: 'Income', expense: 'Expense', profit: 'Profit', balance: 'Balance', all: 'All',
   dynamics: 'Monthly dynamics', recent: 'Recent transactions', no_data: 'No data', add_demo: 'Load demo data',
   add_tx: 'Add transaction', edit_tx: 'Edit transaction', amount: 'Amount', currency: 'Currency', category: 'Category', date: 'Date',

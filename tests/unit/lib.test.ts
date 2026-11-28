@@ -46,3 +46,18 @@ describe('gemini helpers', () => {
     expect(buildPrompt('chat', s, 'ru', 'почему?')).toContain('почему?');
   });
 });
+
+import { isOverdue, loanTotals, outstanding } from '@/lib/loans';
+describe('loans', () => {
+  const loan = { id: 'l', lender: 'A', amount: 1000, currency: 'USD' as const, date: '2026-01-01', dueDate: '2026-02-01', payments: [{ id: 'p', amount: 400, date: '2026-01-10' }] };
+  it('computes outstanding and overdue', () => {
+    expect(outstanding(loan)).toBe(600);
+    expect(isOverdue(loan, '2026-03-01')).toBe(true);
+    expect(isOverdue({ ...loan, payments: [{ id: 'p', amount: 1000, date: '2026-01-10' }] }, '2026-03-01')).toBe(false);
+  });
+  it('totals converted', () => {
+    const t = loanTotals([loan], 'UZS', FALLBACK_RATES);
+    expect(t.borrowed).toBe(12_700_000);
+    expect(t.debt).toBeCloseTo(7_620_000);
+  });
+});
